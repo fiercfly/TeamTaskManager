@@ -18,7 +18,6 @@ export async function createTask(formData: FormData) {
 
   if (!title || !projectId) return { error: "Title and Project ID are required" };
 
-  // Check if user is a member of the project
   const [member] = await db.select()
     .from(projectMembers)
     .where(and(
@@ -49,7 +48,6 @@ export async function updateTaskStatus(taskId: string, projectId: string, status
   const session = await auth();
   if (!session?.user?.id) return { error: "Unauthorized" };
 
-  // Check membership
   const [member] = await db.select()
     .from(projectMembers)
     .where(and(
@@ -59,9 +57,6 @@ export async function updateTaskStatus(taskId: string, projectId: string, status
 
   if (!member) return { error: "Access denied" };
 
-  // Check if member is ADMIN or the task is assigned to them (if we were checking assignees)
-  // For simplicity, any member can update status for now, or just ADMINs
-  
   try {
     await db.update(tasks)
       .set({ status, updatedAt: new Date() })

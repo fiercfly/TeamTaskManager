@@ -22,7 +22,6 @@ export async function createProject(formData: FormData) {
       ownerId: session.user.id,
     }).returning();
 
-    // Creator becomes Admin automatically
     await db.insert(projectMembers).values({
       projectId: newProject.id,
       userId: session.user.id,

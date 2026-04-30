@@ -14,7 +14,6 @@ import {
 export default async function DashboardPage() {
   const session = await auth();
   
-  // Real stats from DB
   const [totalTasksCount] = await db.select({ value: count() }).from(tasks);
   const [todoTasksCount] = await db.select({ value: count() }).from(tasks).where(eq(tasks.status, "TODO"));
   const [inProgressTasksCount] = await db.select({ value: count() }).from(tasks).where(eq(tasks.status, "IN_PROGRESS"));

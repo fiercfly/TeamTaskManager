@@ -16,7 +16,6 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const session = await auth();
   const { id: projectId } = await params;
 
-  // Verify access
   const [member] = await db.select()
     .from(projectMembers)
     .where(and(
